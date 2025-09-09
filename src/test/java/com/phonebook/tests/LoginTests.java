@@ -4,14 +4,11 @@ import com.phonebook.core.TestBase;
 import com.phonebook.dto.AuthRequestDto;
 import com.phonebook.dto.AuthResponseDto;
 import com.phonebook.dto.ErrorDto;
-import io.restassured.http.ContentType;
-import io.restassured.response.ValidatableResponse;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static com.phonebook.data.ObjectsData.auth;
 import static com.phonebook.endpoints.AuthApi.login;
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
 public class LoginTests extends TestBase {

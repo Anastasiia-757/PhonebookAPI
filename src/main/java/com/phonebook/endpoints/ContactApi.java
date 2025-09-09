@@ -41,4 +41,15 @@ public class ContactApi {
                 .delete("contacts/clear")
                 .then();
     }
+
+    public static ValidatableResponse updateContact(String auth, String accessToken,
+                                                    String contactId, ContactDto contactData) {
+        return given()
+                .header(auth, accessToken)
+                .contentType(ContentType.JSON)
+                .body(contactData)
+                .when()
+                .put("contacts/" + contactId)
+                .then();
+    }
 }

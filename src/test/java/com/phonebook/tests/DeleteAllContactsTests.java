@@ -7,7 +7,6 @@ import org.testng.annotations.Test;
 import static com.phonebook.data.ObjectsData.auth;
 import static com.phonebook.endpoints.AuthApi.login;
 import static com.phonebook.endpoints.ContactApi.deleteAllContacts;
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
 
 public class DeleteAllContactsTests extends TestBase {

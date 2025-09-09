@@ -3,14 +3,12 @@ package com.phonebook.tests;
 import com.phonebook.core.TestBase;
 import com.phonebook.dto.AllContactsDto;
 import com.phonebook.dto.ContactDto;
-import io.restassured.response.ValidatableResponse;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static com.phonebook.data.ObjectsData.auth;
 import static com.phonebook.endpoints.AuthApi.login;
 import static com.phonebook.endpoints.ContactApi.getContacts;
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
 public class GetContactsTests extends TestBase {
@@ -41,7 +39,7 @@ public class GetContactsTests extends TestBase {
 
     @Test
     public void getContactsWithWrongTokenTest() {
-        getContacts(AUTH,"35mh235h32jvhjmv")
+        getContacts(AUTH, "35mh235h32jvhjmv")
                 .assertThat().statusCode(401)
                 .assertThat().body("error", equalTo("Unauthorized"));
     }

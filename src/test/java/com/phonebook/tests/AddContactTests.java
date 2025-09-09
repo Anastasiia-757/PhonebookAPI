@@ -3,16 +3,12 @@ package com.phonebook.tests;
 import com.phonebook.core.TestBase;
 import com.phonebook.dto.ContactDto;
 import com.phonebook.utils.MyDataProvider;
-import io.restassured.http.ContentType;
-import io.restassured.response.ValidatableResponse;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import static com.phonebook.data.ObjectsData.auth;
-import static com.phonebook.data.ObjectsData.contactDto;
 import static com.phonebook.endpoints.AuthApi.login;
 import static com.phonebook.endpoints.ContactApi.addContact;
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
 
 public class AddContactTests extends TestBase {
@@ -28,7 +24,7 @@ public class AddContactTests extends TestBase {
         token = responseToken;
     }
 
-    @Test(dataProviderClass = MyDataProvider.class,dataProvider = "addContactFromCsv")
+    @Test(dataProviderClass = MyDataProvider.class, dataProvider = "addContactFromCsv")
     public void addContactSuccessTest(ContactDto dto) {
         // String message =
         addContact(AUTH, token, dto)

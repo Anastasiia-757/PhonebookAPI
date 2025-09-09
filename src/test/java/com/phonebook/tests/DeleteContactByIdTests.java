@@ -1,7 +1,6 @@
 package com.phonebook.tests;
 
 import com.phonebook.core.TestBase;
-import io.restassured.response.ValidatableResponse;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -10,7 +9,6 @@ import static com.phonebook.data.ObjectsData.contactDto;
 import static com.phonebook.endpoints.AuthApi.login;
 import static com.phonebook.endpoints.ContactApi.addContact;
 import static com.phonebook.endpoints.ContactApi.deleteContact;
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 

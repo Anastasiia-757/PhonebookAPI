@@ -49,7 +49,7 @@ public class ContactApi {
                 .contentType(ContentType.JSON)
                 .body(contactData)
                 .when()
-                .put("contacts/" + contactId)
+                .put("contacts")
                 .then();
     }
 }

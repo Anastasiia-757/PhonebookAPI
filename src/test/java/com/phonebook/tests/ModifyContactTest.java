@@ -29,13 +29,14 @@ public class ModifyContactTest extends TestBase {
                 .extract().path("message");
 
         String[] split = message.split(": ");
-        id = message.split(": ")[1];
+        id = split[1];
         System.out.println("CONTACT ID: " + id);
     }
 
     @Test
     public void updateContactSuccessTest() {
         ContactDto updatedContact = ContactDto.builder()
+                .id(id)
                 .name("Oliv")
                 .lastName("Kane")
                 .email("kan1@gm.com")
@@ -47,7 +48,7 @@ public class ModifyContactTest extends TestBase {
         // String message =
         updateContact(AUTH, token, id, updatedContact)
                 .assertThat().statusCode(200)
-                .assertThat().body("message", equalTo("Contact was updated!"));
+                .assertThat().body("message", equalTo("Contact was updated"));
         //        .extract().path("message");
         //  System.out.println(message);
     }
